@@ -1,0 +1,15 @@
+# Unconditional Dyck-K task (headless): the data distribution is the
+# Catalan(L/2) * K^(L/2) well-formed bracket words of length L over K bracket
+# types. No special tokens. Vocabulary is 2K; set model.length = dyck_length
+# (see run scripts). At L=16, K=8 the support is 1430 * 8^8 = 2.4e10.
+
+train: dyck
+valid: dyck
+tokenizer_name_or_path: dyck
+cache_dir: data
+
+dyck_length: 16          # sequence length (must be even); L/2 bracket pairs
+dyck_k: 8                # number of bracket types; vocab = 2K
+dyck_d: 1000             # D axis: training-set size (D <= pool size)
+dyck_pool_size: 1000000  # master pool; D slices its first D rows
+data_seed: 42

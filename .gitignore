@@ -1,0 +1,7 @@
+*__pycache__*
+*wandb*
+*.hydra
+*.ckpt
+*.whl
+*.zip
+outputs

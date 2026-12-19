@@ -1,0 +1,13 @@
+# Unconditional permutation task (headless): the data distribution is the `n!`
+# permutations of {0..n-1}, with `n` the vocabulary size AND the sequence
+# length. No special tokens. Set model.length = permutation_n (see run scripts).
+
+train: permutation
+valid: permutation
+tokenizer_name_or_path: permutation
+cache_dir: data
+
+permutation_n: 9              # N axis: difficulty (support is N!)
+permutation_d: 1000           # D axis: training-set size (D <= pool size)
+permutation_pool_size: 100000 # master pool; D slices its first D rows
+data_seed: 42

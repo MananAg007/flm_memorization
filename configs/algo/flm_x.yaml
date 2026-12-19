@@ -1,0 +1,30 @@
+# One-step flow map regressed onto the endpoint of the closed-form flow ODE,
+# delta*_{0,1}(x_0) = x_0 + int_0^1 (D*_t(x_t) - x_t)/(1-t) dt, integrated over
+# the whole D-row training pool. The network is a pure one-step operator, so
+# there is no time conditioning and sampling.steps is unused.
+
+name: flm_x
+backbone: dit
+parameterization: mean
+time_conditioning: False
+T: 0
+causal_attention: False
+ignore_bos: False
+t_max: 1.0
+t_min: 0.0
+double_temb: False
+learnable_loss_weighting: False
+# No reparam: the ODE is integrated in the interpolant time t directly.
+skip_time_reparam: True
+
+# Euler grid for the target ODE. 8 is measured-converged: vs a 1024-step
+# reference at N=16 D=1e4, 99.7% of targets are the same pool row (TV 0.003 on
+# the row marginal) at 7x the speed. Never 1 -- a single step lands on the
+# collapsed posterior and funnels the whole batch onto ~1% of the pool.
+# t_end < 1 keeps 1/(1-t) finite, and the target is insensitive to it.
+cf_num_steps: 8
+cf_t_end: 0.999
+
+# Candidates scored per chunk; bounds the (B, L, chunk) intermediates. Lower it
+# if the large-D cells OOM. Cost is linear in D and in cf_num_steps.
+cf_chunk_size: 4096

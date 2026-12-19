@@ -1,0 +1,24 @@
+# FLM trained against the exact closed-form denoiser D*_t computed over the
+# whole D-row training pool, instead of the single-sample one-hot target.
+# Identical to configs/algo/flm.yaml in every other respect -- the two differ
+# only in the regression target, which is the point of the ablation.
+
+name: flm_d
+backbone: dit
+parameterization: mean
+time_conditioning: True
+T: 0
+causal_attention: False
+ignore_bos: False
+t_max: 1.0
+t_min: 0.0
+double_temb: False
+learnable_loss_weighting: False
+# Reparam off: tau IS the interpolant time t, so the posterior's sharpening
+# factor t/(1-t)^2 is readable straight off the sampled time. flm.yaml now
+# matches (D14), so the two arms differ only in the regression target.
+skip_time_reparam: True
+
+# Candidates scored per chunk; bounds the (B, L, chunk) intermediates. Lower it
+# if the D=1e5+ cells OOM.
+cf_chunk_size: 4096

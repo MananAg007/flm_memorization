@@ -1,0 +1,16 @@
+# Autoregressive baseline: causal DiT, left-to-right sampling with S = N.
+
+name: ar
+backbone: dit
+parameterization: ar
+time_conditioning: False
+causal_attention: True
+T: 0
+ignore_bos: False
+loss_type: elbo
+# Token dropout (Gao et al. 2025): zero the embedding of a random subset of
+# context tokens during training. 0 disables it. With schedule=fixed every
+# sequence drops at rate token_dropout; with schedule=uniform the rate is
+# drawn per sequence from U(0, token_dropout), so 1.0 is the paper's default.
+token_dropout: 0.0
+token_dropout_schedule: fixed

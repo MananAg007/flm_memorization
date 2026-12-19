@@ -1,0 +1,18 @@
+# Flow Language Model: continuous flow matching from Gaussian noise to one-hot
+# targets, sampled with an Euler ODE solver. Port of the original FLM config.
+
+name: flm
+backbone: dit
+parameterization: mean
+time_conditioning: True
+T: 0
+causal_attention: False
+ignore_bos: False
+t_max: 1.0
+t_min: 0.0
+double_temb: False
+learnable_loss_weighting: False
+
+# Reparam off, matching flm_cf/fmlm_cf: tau IS the interpolant time t, so the
+# closed-form ablation differs from this arm only in the regression target.
+skip_time_reparam: True

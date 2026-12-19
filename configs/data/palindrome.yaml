@@ -1,0 +1,14 @@
+# Unconditional palindrome task (headless): sequences of length L over v
+# symbols with x[i] == x[L-1-i]. Support is v^(L/2); at L=16, v=16 that is
+# 16^8 = 4.3e9. No special tokens; vocabulary is v.
+
+train: palindrome
+valid: palindrome
+tokenizer_name_or_path: palindrome
+cache_dir: data
+
+palindrome_length: 16        # sequence length (even)
+palindrome_v: 16             # symbols == vocab
+palindrome_d: 10000          # D axis: training-set size (D <= pool size)
+palindrome_pool_size: 1000000  # master pool; D slices its first D rows
+data_seed: 42
