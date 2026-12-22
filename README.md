@@ -33,7 +33,7 @@ We study this question on discrete supports such as permutations and bracket lan
 
 **Flow matching generalizes first.** Final memorization against $|\mathcal{D}|$ for autoregressive (AR), masked diffusion (MDLM) and flow matching (FLM) models at fixed architecture, parameter count and training steps.
 
-Please refer to our [paper](https://github.com/MananAg007/flm_memorization) for more details on method and results.
+Please refer to our [paper](https://arxiv.org/abs/2612.31842) for more details on method and results.
 
 ## How to Run
 
