@@ -9,7 +9,7 @@
 
 <div align="center">
 
-[![arXiv](https://img.shields.io/badge/arXiv-B31B1B?style=flat&logo=arxiv)](https://github.com/MananAg007/flm_memorization)
+[![arXiv](https://img.shields.io/badge/arXiv-B31B1B?style=flat&logo=arxiv)](https://arxiv.org/abs/2612.31842)
 
 </div>
 
@@ -94,7 +94,15 @@ Every 10k steps, each run generates 1,024 samples and logs to wandb:
 ## BibTeX
 
 ```bibtex
-TODO
+@misc{agarwal2026onestepgeneralizationcontinuousflows,
+      title={One-Step Generalization in Continuous Flows for Categorical Data}, 
+      author={Manan Agarwal and Jinwoo Kim},
+      year={2026},
+      eprint={2612.31842},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2612.31842}, 
+}
 ```
 
 ## Contact
